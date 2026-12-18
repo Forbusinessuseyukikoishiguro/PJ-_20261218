@@ -1,0 +1,62 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>レビュー依頼 Markdown ジェネレーター</title><style>
+:root{font-family:system-ui,'Yu Gothic',Meiryo,sans-serif;color:#172b4d;background:#f5f8fc}*{box-sizing:border-box}body{margin:0}header{background:#183a63;color:white;padding:22px max(18px,calc((100vw - 1200px)/2))}h1{font-size:1.45rem;margin:0 0 6px}header p{margin:0;color:#dce9fa}main{max-width:1200px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr);gap:18px}.card{background:white;border:1px solid #dbe4ee;border-radius:12px;padding:20px;box-shadow:0 3px 12px #1536530a}h2{font-size:1.15rem;margin:0 0 14px}label{font-size:.88rem;font-weight:650;display:block;margin:12px 0 5px}input,textarea,select{width:100%;padding:10px;border:1px solid #9fb0c4;border-radius:7px;font:inherit;background:white;color:#14283c}textarea{min-height:72px;resize:vertical}input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #78b6ff;outline-offset:2px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:.79rem;color:#526579;margin:4px 0 10px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{border:0;border-radius:7px;padding:10px 14px;background:#1763a6;color:white;font-weight:700;cursor:pointer}button.secondary{background:#e6eff9;color:#19446b}button.warn{background:#fff1e7;color:#8d3b13}#output{min-height:540px;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre;line-height:1.55}#status{font-size:.85rem;min-height:1.4em;color:#236338}.full{grid-column:1/-1}.notice{border-left:4px solid #de8e34;padding:9px 12px;background:#fff7eb;font-size:.86rem;margin-bottom:12px}@media(max-width:800px){main{grid-template-columns:1fr}.row{grid-template-columns:1fr}#output{min-height:320px}}.tabbar{max-width:1200px;margin:18px auto 0;padding:0 16px;display:flex;gap:8px}.tabbar button{background:#e3edf8;color:#183a63}.tabbar button.active{background:#1763a6;color:#fff}.guide{max-width:1200px;margin:18px auto;padding:0 16px}[hidden]{display:none!important}.guidegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guidegrid>div{background:#f5f9fe;padding:12px;border-radius:8px}.guide pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#152b42;color:#f2f6fb;border-radius:7px;padding:13px;line-height:1.6}.guide h3{margin:6px 0 9px}.guide p{line-height:1.65}@media(max-width:700px){.guidegrid{grid-template-columns:1fr}}</style></head><body>
+<header><h1>レビュー依頼 Markdown ジェネレーター</h1><p>社内確認メッセージと、お客様向けメール下書きをまとめて作成。入力はブラウザー内のみで処理します。</p></header><nav class="tabbar" aria-label="画面切り替え"><button type="button" id="tabGenerator" class="active" aria-selected="true">📝 レビュー依頼を作成</button><button type="button" id="tabGuide" aria-selected="false">📘 Markdownの書き方</button></nav><main id="generatorView"><section class="card"><h2>① 依頼情報を入力</h2><div class="row"><div><label for="mention">社内レビュー先</label><input id="mention" value="" placeholder="例：@レビュー担当者"></div><div><label for="customer">送付先（社名・お名前）</label><input id="customer" value="" placeholder="例：株式会社〇〇　ご担当者様"></div></div>
+<label for="purpose">レビューの目的・資料概要</label><textarea id="purpose" placeholder="例：調査用ファイルと送付メールの下書きを作成しました。"></textarea>
+<div class="row"><div><label for="file">添付ファイル名</label><input id="file" value="" placeholder="例：調査用ファイル.html"></div><div><label for="original">元ファイル・バージョン</label><input id="original" value="" placeholder="例：original.html（v1.0）"></div></div>
+<label for="url">格納先URL</label><input id="url" type="url" value="" placeholder="https://..."><div class="row"><div><label for="linkname">リンク表示名</label><input id="linkname" value="" placeholder="例：調査資料の共有フォルダ"></div><div><label for="method">送付方法</label><input id="method" value="" placeholder="例：メールにファイルを添付"></div></div>
+<label for="subject">お客様向けメール件名</label><input id="subject" value="" placeholder="例：【ご確認のお願い】調査用資料について"><div class="row"><div><label for="sender">差出人</label><input id="sender" value="" placeholder="例：株式会社〇〇の担当者"></div><div><label for="deadline">レビュー希望日（任意）</label><input id="deadline" placeholder="例：12月19日まで"></div></div>
+<label for="intro">お客様向け導入文</label><textarea id="intro" placeholder="お礼・資料を送る背景などを入力"></textarea>
+<label for="steps">お客様にお願いする手順（1行につき1手順）</label><textarea id="steps" style="min-height:170px" placeholder="1行につき1手順を入力"></textarea>
+<label for="lognote">保存先・ファイル名の補足</label><textarea id="lognote" placeholder="保存先・ファイル名の補足を入力"></textarea>
+<label for="reply">ご返信のお願い</label><textarea id="reply" placeholder="返信時にお願いする内容を入力"></textarea>
+<label for="checks">レビュー観点（1行につき1項目）</label><textarea id="checks" placeholder="1行につき1つのレビュー観点を入力"></textarea>
+<label for="changes">補足・工夫した点（1行につき1項目。『箇所｜内容｜理由』）</label><textarea id="changes" placeholder="箇所｜内容｜理由 の順で入力"></textarea>
+<div class="buttons"><button id="generate" type="button">Markdownを生成</button><button class="secondary" id="sample" type="button">例文に戻す</button><button class="warn" id="clear" type="button">入力をクリア</button></div></section>
+<section class="card"><h2>② Markdownを確認・利用</h2><div class="notice">生成内容は下書きです。実際のHTMLの機能、操作手順、送付先、格納先のアクセス権は送信前に確認してください。</div><textarea id="output" aria-label="生成されたMarkdown"></textarea><div class="buttons"><button id="copy" type="button">Markdownをコピー</button><button class="secondary" id="download" type="button">.mdで保存</button><button class="secondary" id="select" type="button">全文選択</button></div><p id="status" role="status" aria-live="polite"></p><p class="hint">メールへ貼る場合はMarkdown記号がそのまま見えることがあります。必要に応じてメールの書式に合わせて整えてください。</p></section></main><section id="guideView" class="guide" hidden><div class="card"><h2>Markdownの書き方（初心者向け）</h2><p>Markdownは <strong>#、-、[]()</strong> などの記号で見出しやリンクを作る書き方です。右の例をコピーして練習できます。</p><div class="guidegrid">
+<div><h3>見出し</h3><pre># 大見出し
+## 中見出し
+### 小見出し</pre><p><strong>#の数</strong>で階層を変えます。#の後には半角スペースが必要です。</p></div>
+<div><h3>箇条書き・番号</h3><pre>- 確認事項A
+- 確認事項B
+
+1. 準備
+2. 実行
+3. 結果確認</pre><p>チェック項目や手順に便利です。</p></div>
+<div><h3>強調</h3><pre>**重要な部分**
+*補足の部分*
+`ファイル名.html`</pre><p>太字、斜体、インラインコードを使い分けます。</p></div>
+<div><h3>リンク</h3><pre>[共有フォルダ](https://example.com/)</pre><p>角括弧が表示名、丸括弧がURLです。</p></div>
+<div><h3>表</h3><pre>| 項目 | 内容 |
+|---|---|
+| ファイル | sample.html |
+| 送付方法 | メール添付 |</pre><p>添付資料の一覧に便利です。</p></div>
+<div><h3>コードブロック</h3><pre>```text
+件名：レビューのお願い
+本文をここに記載
+```</pre><p>文章をそのまま示したいときに使用します。</p></div>
+<div><h3>引用・区切り線</h3><pre>&gt; 補足説明
+
+---</pre><p>補足を目立たせたり、章を区切ったりできます。</p></div>
+<div><h3>Zennの注意ボックス</h3><pre>:::message
+ここに補足
+:::
+
+:::message alert
+ここに注意
+:::</pre><p>Zenn向けの記法です。通常のMarkdownビューアーでは表示が異なる場合があります。</p></div>
+</div><h3>レビュー依頼の最小テンプレート</h3><pre id="guideTemplate"># 一次レビューのお願い
+
+お疲れ様です。
+
+資料とメール下書きを作成しましたので、一次レビューをお願いいたします。
+
+## 対象資料
+- ファイル名：〇〇
+- 格納先：[共有フォルダ](https://example.com/)
+
+## レビュー観点
+- 内容に誤りがないか
+- 手順が分かりやすいか
+
+ご確認よろしくお願いいたします。</pre><button type="button" id="copyGuide">このテンプレートをコピー</button><p id="guideStatus" role="status" aria-live="polite"></p></div></section>
+<script>(function(){const root=document;const $=id=>root.getElementById(id);const ids=['mention','customer','purpose','file','original','url','linkname','method','subject','sender','deadline','intro','steps','lognote','reply','checks','changes'];const initial=Object.fromEntries(ids.map(id=>[id,$(id).value]));const lines=s=>s.replace(/\\n/g,'\n').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const safe=s=>s.replace(/\|/g,'\\|').replace(/\r?\n/g,' ');const code=s=>s.replace(/`/g,"'");function build(){const v=id=>$(id).value.trim();const steps=lines(v('steps'));const checks=lines(v('checks'));const changes=lines(v('changes'));let url=v('url');let link=url&&/^https?:\/\/[^\s]+$/i.test(url)?`[${v('linkname')||'共有フォルダ'}](${url})`:url||'（格納先を入力）';let out=[v('mention')||'@レビュー担当者','','お疲れ様です。',(v('customer')?v('customer').replace(/\n/g,' ')+'宛てに、':'')+(v('purpose')||'レビュー対象の資料とメール下書きを用意しました。'),'お手数ですが、一次レビューをお願いいたします。'];if(v('deadline'))out.push('レビュー希望日：'+v('deadline'));out.push('','## 添付予定のファイル','','| 項目 | 内容 |','|---|---|',`| ファイル名 | ${safe(v('file'))} |`,`| 元のファイル | ${safe(v('original'))} |`,`| 置き場所 | ${safe(link)} |`,`| 送り方 | ${safe(v('method'))} |`,'','## メール下書き','','```text','件名：'+v('subject'),' ',v('customer'),'','お世話になっております。',(v('sender')?v('sender')+'です。':'担当者です。'),'',...lines(v('intro')),'','お手数ですが、以下の手順にてお試しいただけますと幸いです。','','【添付ファイル】','・'+(v('file')||'（添付ファイル名を入力）'),'','【お試しいただく手順】',...steps.map((s,i)=>`${i+1}. ${s}`));if(v('lognote'))out.push('','※ '+v('lognote').replace(/\\n/g,' '));out.push('','【ご返信のお願い】',...lines(v('reply')),'','ご確認のほど、よろしくお願いいたします。','```','','## レビュー観点','',...checks.map(s=>'- '+s),'','## ご依頼の手順から補ったところ','','| 箇所 | 内容 | 理由 |','|---|---|---|',...changes.map(s=>{let a=s.split(/[｜|]/);return `| ${safe(a[0]||'')} | ${safe(a[1]||'')} | ${safe(a.slice(2).join('｜'))} |`;}),'','ご確認よろしくお願いいたします。');$('output').value=out.join('\n').replace(/\n{4,}/g,'\n\n\n');$('status').textContent='生成しました。送付前に内容をご確認ください。'}$('generate').addEventListener('click',build);$('sample').addEventListener('click',()=>{ids.forEach(id=>$(id).value=initial[id]);build()});$('clear').addEventListener('click',()=>{ids.forEach(id=>$(id).value='');build()});$('select').addEventListener('click',()=>{$('output').focus();$('output').select()});$('copy').addEventListener('click',async()=>{let t=$('output').value;try{await navigator.clipboard.writeText(t);$('status').textContent='コピーしました。'}catch(e){$('output').focus();$('output').select();$('status').textContent='全文選択しました。Ctrl+Cでコピーしてください。'}});$('download').addEventListener('click',()=>{const b=new Blob(['\ufeff'+$('output').value],{type:'text/markdown;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='レビュー依頼.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);$('status').textContent='Markdownファイルを保存しました。'});function switchTab(showGuide){$('generatorView').hidden=showGuide;$('guideView').hidden=!showGuide;$('tabGenerator').classList.toggle('active',!showGuide);$('tabGuide').classList.toggle('active',showGuide);$('tabGenerator').setAttribute('aria-selected',String(!showGuide));$('tabGuide').setAttribute('aria-selected',String(showGuide));} $('tabGenerator').addEventListener('click',()=>switchTab(false));$('tabGuide').addEventListener('click',()=>switchTab(true));$('copyGuide').addEventListener('click',async()=>{let text=$('guideTemplate').textContent;try{await navigator.clipboard.writeText(text);$('guideStatus').textContent='コピーしました。'}catch(e){$('guideStatus').textContent='コピーできない場合は、テンプレートの文字を選択してCtrl+Cでコピーしてください。'}});build()})();</script></body></html>
